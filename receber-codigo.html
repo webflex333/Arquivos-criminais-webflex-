@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Receber Código | Arquivos Criminais</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+
+<body>
+
+<div class="form-container" style="max-width:380px;margin:60px auto;text-align:center">
+  <h2>Solicitar Código de Acesso</h2>
+  <p>
+    Digite seu e-mail e enviaremos um código individual
+    para liberar o acesso.
+  </p>
+
+  <input type="email" id="email" placeholder="Seu e-mail" style="padding:14px;width:100%;margin:14px 0">
+
+  <button onclick="enviarCodigo()" class="cta">Receber código</button>
+
+  <div style="margin-top:20px">
+    <a href="confirmar.html">Já tenho um código</a>
+  </div>
+
+  <p id="msg" style="margin-top:15px;color:red"></p>
+</div>
+
+<script>
+(function(){
+  emailjs.init(public_M4oju_wwHYkFvo81);
+})();
+
+function gerarCodigo(){
+  return "WF-AC-" + Math.floor(1000 + Math.random() * 9000);
+}
+
+function enviarCodigo(){
+  const email = document.getElementById("email").value.trim();
+  if(!email){
+    document.getElementById("msg").innerText = "Digite um e-mail válido.";
+    return;
+  }
+
+  const codigo = gerarCodigo();
+
+  emailjs.send(
+    service_w9i0bcb,
+    template_qf4qiq9,
+    { to_email: email, codigo: codigo }
+  ).then(() => {
+    localStorage.setItem("codigo_email", email);
+    localStorage.setItem("codigo_valido", codigo);
+    document.getElementById("msg").style.color = "green";
+    document.getElementById("msg").innerText = "Código enviado! Confira seu e-mail.";
+  }).catch(() => {
+    document.getElementById("msg").innerText = "Erro ao enviar o código.";
+  });
+}
+</script>
+
+</body>
+</html>

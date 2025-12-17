@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Arquivos Criminais | WebFlex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem('logado') !== 'true'){
+  window.location.href = 'login.html';
+}
+</script>
+
+<nav class="menu">
+  <div class="menu-logo">Arquivos Criminais</div>
+  <ul class="menu-links">
+    <li><a href="home.html">Sobre</a></li>
+    <li><a href="casos.html">Casos</a></li>
+    <li><a href="acesso.html" class="btn-menu">Acesso Completo</a></li>
+    <li><a href="#" onclick="logout()" class="btn-menu">Sair</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Arquivos Criminais</h1>
+  <p>Investigação real. Informação responsável. Conteúdo sério.</p>
+</header>
+
+<section>
+  <div class="box">
+    <h2>Sobre o Projeto</h2>
+    <p>
+      Arquivos Criminais é um projeto independente criado para reunir,
+      organizar e analisar casos criminais reais com responsabilidade.
+      Não romantizamos crimes, não exploramos sofrimento e não fazemos
+      sensacionalismo.
+    </p>
+    <p>
+      Todo o conteúdo é baseado em fontes públicas, reportagens,
+      documentos oficiais e análises investigativas.
+    </p>
+  </div>
+
+  <div class="box">
+    <h2>🔞 Aviso Importante (+18)</h2>
+    <p>
+      Este site é destinado exclusivamente a maiores de 18 anos.
+      Alguns casos abordam violência, morte e temas sensíveis.
+    </p>
+    <p>
+      O objetivo é informar, alertar e promover reflexão.
+      Caso você seja sensível a esse tipo de conteúdo,
+      recomendamos não prosseguir.
+    </p>
+  </div>
+
+  <div class="box">
+    <h2>Acesso Completo</h2>
+    <p>
+      O acesso completo libera todos os casos disponíveis,
+      incluindo linhas do tempo detalhadas, análises investigativas
+      e atualizações futuras.
+    </p>
+    <p><strong>Benefícios:</strong></p>
+    <ul>
+      <li>Acesso a todos os casos atuais</li>
+      <li>Atualizações futuras inclusas</li>
+      <li>Leitura em qualquer dispositivo</li>
+      <li>Conteúdo exclusivo e aprofundado</li>
+    </ul>
+    <a href="acesso.html" class="cta">Comprar acesso</a>
+  </div>
+
+  <div class="box">
+    <h2>Já comprou?</h2>
+    <p>Digite seu código de acesso abaixo:</p>
+    <input id="codigo" placeholder="Código de acesso" style="padding:14px;width:100%;max-width:320px">
+    <br><br>
+    <button class="cta" onclick="liberar()">Liberar acesso</button>
+    <p id="msg"></p>
+  </div>
+</section>
+
+<footer>
+  <p>WebFlex © 2025 — Arquivos Criminais</p>
+</footer>
+
+<script>
+const codigos = ["WF-AC-8392","WF-AC-1047","WF-AC-5621"];
+function liberar(){
+  const c = document.getElementById('codigo').value.trim();
+  if(codigos.includes(c)){
+    localStorage.setItem('acesso','ok');
+    window.location.href='casos.html';
+  } else {
+    document.getElementById('msg').innerText='Código inválido';
+  }
+}
+
+function logout(){
+  localStorage.removeItem('logado');
+  window.location.href='login.html';
+}
+</script>
+
+</body>
+</html>

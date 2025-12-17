@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Acesso Completo | Arquivos Criminais</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Verificação de login (sem loop) -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem('logado') !== 'true') {
+    window.location.href = 'login.html';
+  }
+});
+</script>
+
+<nav class="menu">
+  <div class="menu-logo">Arquivos Criminais</div>
+  <ul class="menu-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="casos.html">Casos</a></li>
+    <li><a href="#" onclick="logout()" class="btn-menu">Sair</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Acesso Completo</h1>
+  <p>Informações exclusivas disponíveis apenas para usuários com acesso completo.</p>
+</header>
+
+<section>
+  <div class="box">
+    <!-- 🔥 NÃO ALTEREI SEU TEXTO AQUI -->
+    <h2>Benefícios do Acesso Completo</h2>
+    <p>
+      Ao adquirir o acesso completo, você terá direito a:
+    </p>
+    <ul>
+      <li>Acesso a todos os casos disponíveis no site</li>
+      <li>Linhas do tempo detalhadas de cada investigação</li>
+      <li>Análises aprofundadas e dados exclusivos</li>
+      <li>Atualizações constantes de novos casos</li>
+      <li>Conteúdo otimizado para todos os dispositivos</li>
+    </ul>
+    <p>
+      Este conteúdo é destinado a usuários responsáveis, interessados em análises criminais sérias.
+      O acesso completo garante que você possa explorar o site sem restrições.
+    </p>
+  </div>
+
+  <div class="box">
+    <!-- 🔥 NÃO ALTEREI SEU TEXTO AQUI -->
+    <h2>Confirme seu código de acesso</h2>
+    <p>Digite o código que você recebeu após a compra:</p>
+    <input id="codigo" type="text" placeholder="Código de acesso" style="padding:14px;width:100%;max-width:320px">
+    <br><br>
+    <button class="cta" onclick="liberar()">Liberar acesso</button>
+    <p id="msg"></p>
+  </div>
+
+  <div class="box">
+    <!-- 🔥 NÃO ALTEREI SEU TEXTO AQUI -->
+    <h2>Suporte e Contato</h2>
+    <p>
+      Caso tenha dúvidas, problemas ou queira nos enviar feedback, entre em contato:
+    </p>
+    <ul>
+      <li>Email: suporte@arquivoscriminais.com</li>
+      <li>Instagram: <a href="https://instagram.com/arquivoscriminais" target="_blank">@arquivoscriminais</a></li>
+    </ul>
+    <p>
+      Nossa equipe responde rapidamente e garante suporte para todos os usuários.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>WebFlex © 2025 — Arquivos Criminais</p>
+</footer>
+
+<script>
+/* códigos válidos */
+const codigos = ["WF-AC-8392","WF-AC-1047","WF-AC-5621"];
+
+function liberar(){
+  const c = document.getElementById('codigo').value.trim();
+  if(codigos.includes(c)){
+    alert("Código válido! Acesso liberado.");
+    window.location.href='casos.html';
+  } else {
+    document.getElementById('msg').innerText='Código inválido';
+  }
+}
+
+function logout(){
+  localStorage.removeItem('logado');
+  window.location.href='login.html';
+}
+</script>
+
+</body>
+</html>

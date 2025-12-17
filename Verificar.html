@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Verificação | Arquivos Criminais</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="menu-logo">Arquivos Criminais</div>
+  <ul class="menu-links">
+    <li><a href="index.html">← Voltar</a></li>
+  </ul>
+</nav>
+
+<section class="box">
+  <h2>Verificação de Código</h2>
+  <form id="formVerificar">
+    <label>Código enviado para seu e-mail:</label>
+    <input type="text" id="codigo" placeholder="Digite o código" required>
+    <button type="submit" class="cta">Verificar</button>
+  </form>
+</section>
+
+<footer>
+  <p>Arquivos Criminais © 2025 — WebFlex</p>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const email = params.get('email');
+
+document.getElementById('formVerificar').addEventListener('submit', function(e){
+  e.preventDefault();
+  const codigoDigitado = document.getElementById('codigo').value;
+  const usuario = JSON.parse(localStorage.getItem(email));
+
+  if(usuario && usuario.codigo == codigoDigitado){
+    usuario.verificado = true;
+    localStorage.setItem(email, JSON.stringify(usuario));
+    alert('Conta verificada! Agora faça login.');
+    window.location.href = 'login.html';
+  } else {
+    alert('Código incorreto!');
+  }
+});
+</script>
+
+</body>
+</html>

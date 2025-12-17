@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Login | Arquivos Criminais</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  background: #0e0e0e;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.form-container {
+  max-width: 380px;
+  margin: 80px auto;
+  background: #1b1b1b;
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(255,0,0,0.2);
+  text-align: center;
+}
+
+.form-container h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #ff2a2a;
+}
+
+.form-container p {
+  font-size: 15px;
+  line-height: 22px;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  background: #ff2a2a;
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #d20f0f;
+}
+
+.form-links {
+  margin-top: 20px;
+}
+
+.form-links a {
+  color: #ff2a2a;
+  text-decoration: none;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+  <h2>Entrar</h2>
+
+  <p>Digite seu e-mail e o código que você recebeu para liberar o acesso.</p>
+
+  <input type="email" id="email" placeholder="Seu e-mail">
+  <input type="text" id="codigo" placeholder="Código recebido">
+
+  <button onclick="logar()">Entrar</button>
+
+  <div class="form-links">
+    <a href="receber-codigo.html">Não tenho código</a>
+  </div>
+
+  <p id="msg" style="margin-top:12px;color:#ff3b3b;"></p>
+</div>
+
+<script>
+function logar(){
+  const email = document.getElementById("email").value.trim();
+  const codigo = document.getElementById("codigo").value.trim();
+  const armazenado = localStorage.getItem("codigo_" + email);
+
+  if(!email || !codigo){
+    document.getElementById("msg").innerText = "Preencha os dois campos!";
+    return;
+  }
+
+  if(codigo === armazenado){
+    localStorage.setItem("logado", "true");
+    alert("Acesso liberado!");
+    window.location.href = "acesso.html";
+  } else {
+    document.getElementById("msg").innerText = "Código incorreto!";
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== CORES PRINCIPAIS ===== */
+:root {
+  --preto: #0b0b0b;
+  --cinza: #141414;
+  --vermelho: #b30000;
+  --branco: #eaeaea;
+}
+
+/* ===== BODY ===== */
+body {
+  background-color: var(--preto);
+  color: var(--branco);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+/* ===== MENU ===== */
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: var(--cinza);
+  border-bottom: 1px solid #1f1f1f;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.menu-logo {
+  color: var(--vermelho);
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.menu-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.menu-links a {
+  color: var(--branco);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.menu-links a:hover {
+  background-color: #1a1a1a;
+  color: var(--vermelho);
+}
+
+.btn-menu {
+  background-color: var(--vermelho);
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: #111;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+header h1 {
+  color: var(--vermelho);
+  font-size: 2em;
+}
+
+header p {
+  color: var(--branco);
+  font-size: 1.1em;
+  margin-top: 10px;
+}
+
+/* ===== SEÇÃO PRINCIPAL ===== */
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 25px;
+}
+
+/* ===== CAIXAS ===== */
+.box {
+  background-color: #111;
+  border: 1px solid #1f1f1f;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 25px;
+  color: #e6e6e6;
+}
+
+.box h2 {
+  color: var(--vermelho);
+  margin-bottom: 15px;
+  font-size: 1.5em;
+}
+
+.box p, .box li {
+  color: #ddd;
+  margin-bottom: 12px;
+}
+
+.box ul {
+  list-style: disc inside;
+  margin-top: 10px;
+}
+
+.box a {
+  color: var(--vermelho);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.box a:hover {
+  text-decoration: underline;
+}
+
+/* ===== BOTÕES ===== */
+.cta {
+  display: inline-block;
+  background-color: var(--vermelho);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1em;
+  transition: 0.3s;
+  margin-top: 15px;
+}
+
+.cta:hover {
+  background-color: #ff0000;
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+  background-color: #111;
+  border-top: 1px solid #1f1f1f;
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+  .menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  section {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .box {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 1.6em;
+  }
+
+  header p {
+    font-size: 1em;
+  }
+
+  .cta {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ===== MARCA D'ÁGUA ===== */
+body::after {
+  content: "Arquivos Criminais • Conteúdo Protegido";
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.03);
+  pointer-events: none;
+  user-select: none;
+  z-index: 9999;
+}/* ===== LOGIN & CADASTRO — FORMULÁRIOS ===== */
+.form-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 60px auto;
+    background-color: #111; /* fundo escuro sólido */
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.7); /* sombra elegante */
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #b30000; /* vermelho WebFlex */
+    font-size: 1.8em;
+}
+
+.form-container input[type="text"],
+.form-container input[type="password"],
+.form-container input[type="email"] {
+    width: 100%;
+    padding: 14px 15px;
+    margin: 12px 0 20px 0;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-size: 1em;
+    background-color: #1a1a1a; /* fundo escuro discreto */
+    color: #fff;
+}
+
+.form-container input::placeholder {
+    color: #bbb;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 14px 15px;
+    background-color: #b30000; /* vermelho do site */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background-color: #ff0000;
+}
+
+.form-container .form-links {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.95em;
+}
+
+.form-container .form-links a {
+    color: #b30000;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.form-container .form-links a:hover {
+    text-decoration: underline;
+}
+
+.form-container .message {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #e74c3c;
+    font-size: 0.9em;
+}
+
+/* RESPONSIVO */
+@media screen and (max-width: 500px) {
+    .form-container {
+        padding: 25px 20px;
+        margin: 40px 10px;
+    }
+
+    .form-container h2 {
+        font-size: 1.5em;
+    }
+}

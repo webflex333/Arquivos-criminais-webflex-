@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Arquivos | Casos Criminais</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="menu">
+  <div class="menu-logo">Arquivos Criminais</div>
+  <ul class="menu-links">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="casos.html">Casos</a></li>
+  </ul>
+</nav>
+
+<header class="arquivo-header">
+  <h1>PASTA POLICIAL</h1>
+  <p>Arquivos classificados • Acesso restrito</p>
+</header>
+
+<section class="pasta">
+
+  <a href="caso-1.html" class="arquivo">
+    <span>📁</span>
+    <div>
+      <h3>CASO 01</h3>
+      <p>Dossiê criminal — Arquivo reservado</p>
+    </div>
+  </a>
+
+  <a href="caso-2.html" class="arquivo">
+    <span>📁</span>
+    <div>
+      <h3>CASO 02 — RICHTHOFEN</h3>
+      <p>Familicídio • São Paulo • 2002</p>
+    </div>
+  </a>
+
+</section>
+
+<script>
+if(localStorage.getItem('acesso')!=='ok'){
+  alert('Acesso restrito');
+  window.location.href='index.html';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Confirmar Acesso | Arquivos Criminais</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="menu">
+  <div class="menu-logo">Arquivos Criminais</div>
+  <ul class="menu-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Confirmação de Acesso</h1>
+  <p>
+    Esta área é destinada a usuários que já adquiriram o acesso completo.
+    Insira corretamente o código recebido para liberar todo o conteúdo.
+  </p>
+</header>
+
+<section>
+  <div class="box">
+    <h2>Digite seu código de acesso</h2>
+    <p>
+      O código é único e pessoal.  
+      Certifique-se de digitá-lo corretamente, respeitando letras e números.
+    </p>
+
+    <input
+      id="codigo"
+      type="text"
+      placeholder="Ex: WF-AC-1234"
+      style="padding:14px;width:100%;max-width:320px"
+    >
+
+    <br><br>
+
+    <button class="cta" onclick="liberar()">Liberar acesso</button>
+
+    <p id="msg" style="margin-top:15px;"></p>
+  </div>
+
+  <div class="box">
+    <h2>Suporte</h2>
+    <p>
+      Caso tenha problemas com seu código ou acesso,
+      entre em contato conosco:
+    </p>
+    <ul>
+      <li>Email: suportewebflex@gmail.com</li>
+      <li>Resposta em até 24 horas</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>WebFlex © 2025 — Arquivos Criminais</p>
+</footer>
+
+<script>
+const codigos = [
+  "WF-AC-8392",
+  "WF-AC-1047",
+  "WF-AC-5621"
+];
+
+function liberar(){
+  const codigoDigitado = document.getElementById("codigo").value.trim();
+
+  if(codigos.includes(codigoDigitado)){
+    localStorage.setItem("logado", "true");
+    window.location.href = "casos.html";
+  } else {
+    document.getElementById("msg").innerText = "Código inválido. Verifique e tente novamente.";
+  }
+}
+</script>
+
+</body>
+</html>

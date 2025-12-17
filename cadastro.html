@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Criar Conta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section style="max-width:380px;margin:60px auto;text-align:center">
+  <h1 style="margin-bottom:15px">Criar Conta</h1>
+  <p>Preencha seus dados para continuar</p>
+
+  <input id="nome" type="text" placeholder="Seu nome" style="padding:14px;width:100%;margin:14px 0">
+  <input id="email" type="email" placeholder="Seu email" style="padding:14px;width:100%;margin:14px 0">
+  <input id="senha" type="password" placeholder="Crie uma senha" style="padding:14px;width:100%;margin:14px 0">
+
+  <button class="cta" onclick="enviarCodigo()">Continuar</button>
+  <p id="msg" style="margin-top:12px;color:red"></p>
+
+  <p style="margin-top:20px">
+    Já tem conta? <a href="login.html">Entrar</a>
+  </p>
+</section>
+
+<script>
+function enviarCodigo(){
+  const nome  = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const senha = document.getElementById('senha').value.trim();
+
+  if(!nome || !email || !senha){
+    document.getElementById('msg').innerText = "Preencha todos os campos";
+    return;
+  }
+
+  // Salva local antes de confirmar código
+  localStorage.setItem('novoNome', nome);
+  localStorage.setItem('novoEmail', email);
+  localStorage.setItem('novoSenha', senha);
+
+  // vai para confirmação
+  window.location.href = "confirmar.html";
+}
+</script>
+
+</body>
+</html>
